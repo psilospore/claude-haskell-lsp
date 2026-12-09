@@ -1,0 +1,16 @@
+{
+  "name": "claude-haskell-lsp",
+  "owner": {
+    "name": "Syed Jafri"
+  },
+  "description": "Haskell code intelligence for Claude Code via haskell-language-server",
+  "plugins": [
+    {
+      "name": "haskell-lsp",
+      "source": "./plugins/haskell-lsp",
+      "description": "Code intelligence for Haskell (.hs/.lhs) via haskell-language-server: go-to-definition, references, hover types, symbols, diagnostics",
+      "keywords": ["haskell", "lsp", "hls", "code-intelligence", "language-server"],
+      "category": "code-intelligence"
+    }
+  ]
+}
