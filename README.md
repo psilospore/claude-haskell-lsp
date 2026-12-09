@@ -1,4 +1,8 @@
-# claude-haskell-lsp
+# claude-haskell-lsp for your slurm
+
+Disclaimer: This project is AI generated. This plugin might make Claude more efficent when interacting with your Haskell project.
+
+The following text is also AI generated and explains what this is for, and how to set it up.
 
 Haskell code intelligence for [Claude Code](https://code.claude.com), via
 [haskell-language-server](https://github.com/haskell/haskell-language-server).
@@ -15,7 +19,8 @@ questions your language server already knows.
 
 - `haskell-language-server-wrapper` on your `PATH` (the usual route is
   [ghcup](https://www.haskell.org/ghcup/): `ghcup install hls`), with a GHC
-  version matching what your project builds with.
+  version matching what your project builds with. On Nix projects, skip ghcup
+  and use the dev shell's HLS — see [Nix](#nix) below.
 - A project HLS can load: a stack or cabal project. Multi-package setups
   usually want an explicit `hie.yaml`; single-package projects often work
   without one. If `haskell-language-server-wrapper typecheck <some module>`
@@ -52,6 +57,48 @@ this"). It uses the LSP tool on its own; there is nothing to invoke manually.
 - **Stack projects with alternate configs**: if your package set lives in a
   non-default `stack.yaml`, launch with `STACK_YAML=stack.yaml.foo claude` so
   the cradle resolves the right components.
+
+## Nix
+
+The plugin resolves `haskell-language-server-wrapper` from the `PATH` at the
+moment the session starts, so for Nix-based projects the rule is: launch
+Claude Code from inside your dev shell, and everything — HLS, GHC, cabal —
+comes from the Nix environment:
+
+```
+cd your-project
+nix develop --command claude     # flakes
+nix-shell --run claude           # classic shell.nix
+```
+
+Details that matter:
+
+- **HLS must be in the dev shell.** Add `haskell-language-server` to your
+  shell's packages if it isn't already (many Haskell flake templates include
+  it). An HLS from outside the shell — e.g. a ghcup install — is usually built
+  against a different GHC than your nixpkgs one and will fail to load the
+  project with version/ABI errors. Matching HLS and GHC from the same package
+  set is the whole game.
+- **Preflight check**: from the project root, inside the shell, run
+  `haskell-language-server-wrapper typecheck <some small module>`. If that
+  completes, the plugin will work there too; if it fails, fix the HLS/Nix
+  setup first — the plugin runs exactly that binary.
+- **If you don't want to launch Claude inside the shell**, make a local
+  variant of the plugin whose `.lsp.json` wraps the server in the shell
+  instead:
+
+  ```json
+  {
+    "haskell-language-server": {
+      "command": "nix",
+      "args": ["develop", "--command", "haskell-language-server-wrapper", "--lsp"],
+      "extensionToLanguage": { ".hs": "haskell", ".lhs": "haskell" }
+    }
+  }
+  ```
+
+  This spawns the shell per session and adds its startup time to the (already
+  slow) first query, so prefer launching inside the shell when you can.
 
 ## How it works
 
