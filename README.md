@@ -119,6 +119,15 @@ requests to the model as a read-only tool. The wrapper binary picks the
 HLS build matching your project's GHC, and hie-bios figures out the cradle
 (stack or cabal) — the same machinery your editor uses.
 
+The plugin also ships a small `SessionStart` hook: in Haskell projects it
+hands Claude a short note on how to use HLS well — trust it by default, expect
+"server is starting" during warmup, know that lazy indexing can make
+cross-package references incomplete on large codebases, and fall back to
+grep/reading files if results look off rather than retrying LSP in a loop. On
+small single-package projects the caveats rarely apply; the note exists so
+Claude handles the exceptions without getting confused. It stays silent in
+non-Haskell projects.
+
 If you work alongside coding agents, `AGENTS.md` documents the behaviors they
 should know about (warmup, cradle requirements, retry advice).
 

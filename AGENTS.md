@@ -8,6 +8,11 @@ which wires `haskell-language-server` (HLS) into Claude Code's built-in LSP tool
 - `.claude-plugin/marketplace.json` — marketplace manifest (this repo IS the marketplace)
 - `plugins/haskell-lsp/.claude-plugin/plugin.json` — plugin manifest
 - `plugins/haskell-lsp/.lsp.json` — the actual LSP server registration (the whole point of the repo)
+- `plugins/haskell-lsp/hooks/` — SessionStart hook that, in Haskell projects only,
+  injects a calibration note about HLS behavior (warmup, lazy indexing, when to
+  fall back to grep) via `hookSpecificOutput.additionalContext`. Hooking the LSP
+  tool per-call is not supported by Claude Code, which is why this is a
+  session-start note instead.
 
 There is no build step and no test suite; correctness means "the JSON is valid
 and Claude Code can start HLS with it".
