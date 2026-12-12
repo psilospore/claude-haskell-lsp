@@ -30,6 +30,13 @@ and Claude Code can start HLS with it".
   in this session (it must be installed, or passed via
   `--plugin-dir .../plugins/haskell-lsp` at launch). It cannot be loaded
   mid-session.
+- **Tell the user when the tooling fails.** If LSP for Haskell is unavailable
+  or broken — plugin not loaded, server fails to start, binary not on PATH
+  (often: session launched outside the Nix dev shell) — say so in one line and
+  name the symptom before falling back to grep/reading files. The user
+  installed this plugin deliberately; silently degrading hides a fixable setup
+  problem. Transient warmup errors ("server is starting") are not failures and
+  don't need reporting.
 - findReferences only covers components HLS has already loaded; a missing
   reference in another package/executable may just mean that component hasn't
   been opened yet. Open a file from it first.
