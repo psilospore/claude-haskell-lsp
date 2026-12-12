@@ -3,5 +3,7 @@
   "description": "Code intelligence for Haskell via haskell-language-server (stack/cabal projects; multi-package workspaces want a hie.yaml)",
   "version": "0.2.1",
   "author": { "name": "Syed Jafri" },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/psilospore/claude-haskell-lsp",
+  "repository": "https://github.com/psilospore/claude-haskell-lsp"
 }
