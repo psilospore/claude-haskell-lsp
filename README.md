@@ -31,7 +31,7 @@ questions your language server already knows.
 From the marketplace (once, applies everywhere):
 
 ```
-/plugin marketplace add <github-owner>/claude-haskell-lsp
+/plugin marketplace add psilospore/claude-haskell-lsp
 /plugin install haskell-lsp@claude-haskell-lsp
 ```
 
