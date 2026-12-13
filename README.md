@@ -1,6 +1,6 @@
-# claude-haskell-lsp for your slurm
+# claude-haskell-lsp
 
-Disclaimer: This project is AI generated. This plugin might make Claude more efficent when interacting with your Haskell project.
+Disclaimer: This project is AI generated. This plugin might make Claude more efficient when interacting with your Haskell project.
 
 The following text is also AI generated and explains what this is for, and how to set it up.
 
